@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>PETS</title>
+
+<style>
+
+/* ===== BACKGROUND ===== */
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    font-family:Arial, sans-serif;
+}
+
+/* ===== CONTAINER ===== */
+.container{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(12px);
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    text-align:center;
+}
+
+/* ===== TITLE ===== */
+h1{
+    color:white;
+    letter-spacing:5px;
+    margin-bottom:15px;
+    animation: glow 2s infinite alternate;
+}
+
+/* glowing animation */
+@keyframes glow{
+    from{
+        text-shadow:0 0 10px #fff;
+    }
+    to{
+        text-shadow:0 0 25px #ff9a9e,0 0 40px #fad0c4;
+    }
+}
+
+/* ===== IMAGE ===== */
+#slider{
+    width:420px;
+    height:420px;
+    object-fit:cover;
+    border-radius:12px;
+    transition:opacity 0.6s ease, transform 0.6s ease;
+}
+
+/* fade animation */
+.fade{
+    opacity:0;
+    transform:scale(0.95);
+}
+
+/* ===== BUTTONS ===== */
+button{
+    margin:15px 8px;
+    padding:12px 22px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    color:white;
+    background:linear-gradient(45deg,#ff7eb3,#ff758c);
+    transition:0.3s;
+}
+
+button:hover{
+    transform:translateY(-3px) scale(1.08);
+    box-shadow:0 6px 20px rgba(0,0,0,0.4);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>PETS</h1>
+
+<img id="slider" src="" alt="pets images"><br>
+
+<button onclick="previouspic()">⟵ Previous</button>
+<button onclick="changepic()">Next ⟶</button>
+
+</div>
+
+<script>
+
+let imagecount = 0;
+
+let images = [
+    "mm1.jpg",
+    "mm2.jpg",
+    "mm3.jpg",
+    "mm4.jpg",
+    "mm5.jpg"
+];
+
+let slider = document.getElementById("slider");
+
+/* first image */
+slider.src = images[imagecount];
+
+function showImage(){
+    slider.classList.add("fade");
+
+    setTimeout(()=>{
+        slider.src = images[imagecount];
+        slider.classList.remove("fade");
+    },300);
+}
+
+/* NEXT */
+function changepic(){
+    imagecount++;
+    if(imagecount >= images.length){
+        imagecount = 0;
+    }
+    showImage();
+}
+
+/* PREVIOUS */
+function previouspic(){
+    imagecount--;
+    if(imagecount < 0){
+        imagecount = images.length - 1;
+    }
+    showImage();
+}
+
+</script>
+
+</body>
+</html>
